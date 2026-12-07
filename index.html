@@ -348,13 +348,45 @@ footer{color:var(--muted);font-size:14px;text-align:center;border-top:1px solid 
 @media (prefers-reduced-motion:reduce){.cert{animation:none}}
 
 /* 首屏：海報＋閃亮結業證書並排 */
-.topvis{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:center;margin-top:18px}
-.topvis-poster{margin:0;flex:0 1 300px;min-width:240px}
+.topvis{display:flex;flex-direction:column;gap:26px;align-items:center;margin-top:18px}
+.topvis-poster{margin:0;width:100%;max-width:520px}
 .topvis-poster img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 6px 24px rgba(16,35,59,.18)}
-.topvis-cert{flex:0 1 300px;min-width:240px;margin:0}
+.topvis-cert{margin:0;width:100%;max-width:640px}
 .topvis-cert img{display:block;width:100%;height:auto;border-radius:9px}
-.topvis-cta{flex:0 0 100%;max-width:320px;text-align:center}
-@media (max-width:760px){.topvis{gap:18px}.topvis-poster,.topvis-cert{flex-basis:100%;max-width:420px}.topvis-cert{order:-1}}
+.topvis-cta{width:100%;max-width:320px;text-align:center}
+@media (max-width:760px){.topvis{gap:18px}}
+.big3{width:100%;max-width:900px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.big3 article{position:relative;border-radius:16px;padding:22px 18px 20px;color:#fff;text-align:center;box-shadow:0 8px 26px rgba(16,35,59,.25);overflow:hidden}
+.big3 .n{position:absolute;top:8px;left:12px;font-family:var(--f-num);font-weight:900;font-size:15px;letter-spacing:.12em;opacity:.7}
+.big3 h3{font-size:clamp(20px,2vw,24px);font-weight:900;line-height:1.3;margin:14px 0 10px}
+.big3 p{font-size:15px;line-height:1.7;font-weight:600;opacity:.95}
+.big3 .b1{background:linear-gradient(150deg,#C9741E,#8E4A0E)}
+.big3 .b2{background:linear-gradient(150deg,#0F9CC4,#0A5E7C)}
+.big3 .b3{background:linear-gradient(150deg,#E0402F,#A5201A)}
+.cert .cert-h{padding:12px 8px 10px;font-size:clamp(20px,2.4vw,26px);font-weight:700;color:#10233B}
+.cert .cert-h b{color:#C6361F;font-weight:900}
+.cert .cert-h small{display:block;font-size:14px;color:var(--muted);font-weight:500;margin-top:4px}
+.big3wrap{width:100%;max-width:1000px;padding:26px 16px 28px;border-radius:22px;background:linear-gradient(180deg,#10233B,#0B3550);box-shadow:0 10px 36px rgba(16,35,59,.35)}
+.big3-h{text-align:center;color:#FFC928;font-size:clamp(28px,4vw,42px);font-weight:900;letter-spacing:.06em;margin:0 0 20px;line-height:1.2}
+.big3-h span{display:block;font-size:.4em;letter-spacing:.3em;color:#fff;opacity:.85;margin-bottom:6px}
+.big3wrap .big3{max-width:none;gap:16px}
+.big3wrap .big3 article{padding:30px 18px 26px;border:2px solid rgba(255,255,255,.35);animation:b3glow 3s ease-in-out infinite}
+.big3wrap .big3 article:nth-child(2){animation-delay:.5s}.big3wrap .big3 article:nth-child(3){animation-delay:1s}
+.big3 .ico{display:block;font-size:44px;line-height:1;margin-top:10px}
+.big3wrap .big3 h3{font-size:clamp(20px,2.1vw,26px);margin:12px 0 12px}
+.big3wrap .big3 p{font-size:clamp(14px,1.3vw,16px)}
+@keyframes b3glow{0%,100%{box-shadow:0 0 0 0 rgba(255,201,40,0),0 8px 26px rgba(0,0,0,.3)}50%{box-shadow:0 0 0 3px rgba(255,201,40,.7),0 0 30px 6px rgba(255,201,40,.45)}}
+@media (prefers-reduced-motion:reduce){.big3wrap .big3 article{animation:none}}
+.big3wrap .big3{grid-template-columns:1fr 1.5fr 1fr;grid-template-rows:auto auto;align-items:center}
+.big3wrap .big3 .b1{grid-column:2;grid-row:1;max-width:none;display:flex;flex-direction:column;align-items:center;padding:14px 18px 14px}
+.big3wrap .big3 .b1 .ico{font-size:34px;margin-top:4px}.big3wrap .big3 .b1 h3{margin:6px 0 6px}
+.big3wrap .big3 .b2{grid-column:1;grid-row:2}
+.big3wrap .big3 .mid{grid-column:2;grid-row:2;max-width:none;width:auto;align-self:center}
+.big3wrap .big3 .b3{grid-column:3;grid-row:2;display:block}
+.big3wrap .big3 article{padding:20px 14px 18px}
+.big3wrap .mid .cert-h{font-size:clamp(15px,1.55vw,19px)}
+@media (max-width:760px){.big3wrap .big3{grid-template-columns:1fr;grid-template-rows:none}.big3wrap .big3 .b1,.big3wrap .big3 .b2,.big3wrap .big3 .mid,.big3wrap .big3 .b3{grid-column:1;grid-row:auto}.big3wrap .big3 .b1{order:1}.big3wrap .big3 .mid{order:2}.big3wrap .big3 .b2{order:3}.big3wrap .big3 .b3{order:4}}
+@media (max-width:760px){.big3{grid-template-columns:1fr}.big3 article{padding:18px 16px}.big3 h3{margin:6px 0 8px}}
 </style>
 </head>
 <body>
@@ -370,11 +402,20 @@ footer{color:var(--muted);font-size:14px;text-align:center;border-top:1px solid 
 <main class="wrap">
   <div class="topvis">
     <figure class="topvis-poster">
-      <a href="img/poster-1200.jpg" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="img/poster-800.webp 800w, img/poster-1200.webp 1200w" sizes="(min-width: 760px) 290px, 92vw"><img src="img/poster-800.jpg" srcset="img/poster-800.jpg 800w, img/poster-1200.jpg 1200w" sizes="(min-width: 760px) 290px, 92vw" width="1200" height="1698" alt="2027 AI創客無人機冬令營｜無人機足球，1/25～1/29 陽明交大光復校區工程三館，國小 3 年級以上" fetchpriority="high"></picture></a>
+      <a href="img/poster-1200.jpg" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="img/poster-800.webp 800w, img/poster-1200.webp 1200w" sizes="(min-width: 760px) 520px, 92vw"><img src="img/poster-800.jpg" srcset="img/poster-800.jpg 800w, img/poster-1200.jpg 1200w" sizes="(min-width: 760px) 520px, 92vw" width="1200" height="1698" alt="2027 AI創客無人機冬令營｜無人機足球，1/25～1/29 陽明交大光復校區工程三館，國小 3 年級以上" fetchpriority="high"></picture></a>
     </figure>
-    <figure class="cert topvis-cert">
-      <a href="img/feature-1080.jpg" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="img/feature-640.webp 640w, img/feature-1080.webp 1080w" sizes="(min-width: 760px) 300px, 92vw"><img src="img/feature-640.jpg" srcset="img/feature-640.jpg 640w, img/feature-1080.jpg 1080w" sizes="(min-width: 760px) 300px, 92vw" width="1080" height="1920" alt="打造獨一無二的自主學習歷程：完成營隊，獲頒國立陽明交通大學人工智慧專責辦公室 × 新竹市無人機創新科技協會聯合結業證書（證書為示意）" fetchpriority="high"></picture></a>
+    <section class="big3wrap" aria-label="三大亮點">
+      <h2 class="big3-h"><span>本營隊</span>三大亮點</h2>
+      <div class="big3">
+      <article class="b1"><span class="n">01</span><span class="ico">🛠️</span><h3>組裝 Maker</h3><p>親手組裝飛行套件<br>從一包零件到飛上天</p></article>
+      <article class="b2"><span class="n">02</span><span class="ico">🤖</span><h3>AI 輔助產生<br>Python 控制程式</h3><p>用程式控制無人機<br>自動完成飛行任務</p></article>
+      <figure class="cert topvis-cert mid">
+      <figcaption class="cert-h">打造獨一無二的<b>自主學習歷程</b><small>完成營隊，獲頒結業證書（證書為示意）</small></figcaption>
+      <a href="img/cert-1400.jpg" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="img/cert-800.webp 800w, img/cert-1400.webp 1400w" sizes="(min-width: 760px) 640px, 92vw"><img src="img/cert-800.jpg" srcset="img/cert-800.jpg 800w, img/cert-1400.jpg 1400w" sizes="(min-width: 760px) 640px, 92vw" width="800" height="564" alt="結業證書示意：國立陽明交通大學人工智慧專責辦公室與新竹市無人機創新科技協會聯合頒發" fetchpriority="high"></picture></a>
     </figure>
+      <article class="b3"><span class="n">03</span><span class="ico">⚽</span><h3>無人機足球<br>國際規格</h3><p>最後兩天進入國際規格<br>競技場實戰開戰</p></article>
+    </div>
+    </section>
     <a class="btn btn-primary topvis-cta" href="register.html">立即報名</a>
   </div>
   <section class="cd" id="cd" hidden aria-label="優惠倒數">
@@ -419,36 +460,6 @@ footer{color:var(--muted);font-size:14px;text-align:center;border-top:1px solid 
         <iframe src="https://www.youtube-nocookie.com/embed/4ndio8t8Lrg?rel=0" title="無人機足球怎麼玩 美電子展覽辦示範賽" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
       </div>
       <p class="privacy">影片無法播放？<a href="https://youtu.be/4ndio8t8Lrg" target="_blank" rel="noopener">到 YouTube 觀看</a></p>
-    </section>
-
-    <section aria-labelledby="h-hl">
-      <div class="sec-head">
-        <h2 id="h-hl">三大亮點</h2>
-        <p>動手做、動腦想、動手飛，一次學到完整的無人機創客流程。</p>
-      </div>
-      <div class="hl">
-        <article class="panel w">
-          <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="#96591B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 8l12 12-4 4-4-4-14 14 4 4-4 4L6 30l4-4 4 4 14-14-4-4z"/><circle cx="36" cy="36" r="6"/><path d="M36 27v3M36 42v3M27 36h3M42 36h3"/></svg>
-          <span class="k">STEAM</span>
-          <h3>STEAM 組裝</h3>
-          <p class="lead">親手組裝 STEAM 飛行套件</p>
-          <p>認識機架結構、馬達與電路，從一包零件到飛上天。</p>
-        </article>
-        <article class="panel">
-          <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="#0A7A9A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="12" width="24" height="24" rx="3"/><path d="M18 6v6M24 6v6M30 6v6M18 36v6M24 36v6M30 36v6M6 18h6M6 24h6M6 30h6M36 18h6M36 24h6M36 30h6"/><path d="M18 30l3-12h1l3 12M19 26h5M29 18v12"/></svg>
-          <span class="k">AI</span>
-          <h3>AI 應用</h3>
-          <p class="lead">AI 輔助生成程式</p>
-          <p>透過 AI 輔助生成程式，讓無人機完成指定飛行任務。</p>
-        </article>
-        <article class="panel y">
-          <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="#B07D00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="16" width="22" height="16" rx="8"/><path d="M11 21v6M8 24h6"/><circle cx="20" cy="22" r="1.5"/><circle cx="20" cy="27" r="1.5"/><path d="M34 16l-4 8 4 8M40 16l4 8-4 8"/></svg>
-          <span class="k">RC + CODE</span>
-          <h3>遙控＋程式控制</h3>
-          <p class="lead">模擬＋實機飛行訓練</p>
-          <p>先在無人機足球模擬培訓系統練操控與戰術，再用飛行套件實機遙控，最後透過 AI 輔助生成程式，讓程式教學無人機自動完成任務。</p>
-        </article>
-      </div>
     </section>
 
     <section aria-labelledby="h-kit">
