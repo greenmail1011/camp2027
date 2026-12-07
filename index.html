@@ -22,7 +22,7 @@
 .cd-grid b{display:block;font-family:var(--f-num);font-variant-numeric:tabular-nums;font-size:clamp(30px,10vw,46px);line-height:1.05;color:#FFE27A;font-weight:700}
 .cd-grid small{font-size:13px;font-weight:700;opacity:.92}
 .cd .btn{min-width:220px}
-.pv{max-width:340px;margin:0 auto;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25);background:#0a1740}.pv video{display:block;width:100%;height:auto}
+.pv{max-width:340px;margin:0 auto;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25);background:#0a1740}.pv{position:relative}.pv video{display:block;width:100%;height:auto}.pvs{position:absolute;top:12px;right:12px;border:0;border-radius:999px;padding:9px 16px;background:#FFC928;color:#10233B;font:700 15px/1 inherit;box-shadow:0 4px 12px rgba(0,0,0,.35);cursor:pointer}.pvs[hidden]{display:none}
 </style>
 <title>2027 新竹寒假營隊｜AI創客無人機冬令營（國小 3 年級以上）1/25–1/29</title>
 <meta name="description" content="2027 新竹寒假營隊：AI創客無人機冬令營，1/25–1/29 在新竹陽明交大光復校區，國小 3 年級以上、無經驗可。親手組裝遙控無人機、透過 AI 輔助生成程式，讓無人機自動飛行，最後兩天國際規格無人機足球競技場實戰；前 30 位報名繳費贈千元 STEAM 飛行套件。">
@@ -564,7 +564,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;border-top:1px solid 
         <h2 id="h-parents">家長怎麼說</h2>
         <p>同學一起玩無人機，笑聲不斷。左邊是過去營隊家長在 LINE 群組裡的原話節錄，右邊是營隊的回覆。</p>
       </div>
-      <div class="pv"><video controls playsinline preload="none" poster="img/parents-chat-poster.jpg" aria-label="過去營隊家長回饋動畫"><source src="img/parents-chat.mp4" type="video/mp4"></video></div>
+      <div class="pv" id="pv"><video id="pvv" controls muted loop playsinline preload="auto" poster="img/parents-chat-poster.jpg" aria-label="過去營隊家長回饋動畫"><source src="img/parents-chat.mp4" type="video/mp4"></video><button type="button" id="pvs" class="pvs">點一下開啟聲音</button></div>
       <p class="privacy">家長原話節錄自過去營隊 LINE 群組，孩子姓名已簡化；營隊回覆為本次撰寫。</p>
     </section>
 
@@ -813,6 +813,13 @@ var REVIEWS=[{"q": "孩子說這個營隊他好喜歡 非常好玩！", "who": "
   document.getElementById('rvP').onclick=function(){show(i-1)};document.getElementById('rvNx').onclick=function(){show(i+1)};
   document.addEventListener('keydown',function(e){if(e.key==='Escape')m.classList.remove('on')});
   var s=document.querySelector('.xmas .gifts'),p=document.createElement('p');p.className='rv-hint';p.textContent='點一點樹上的小圓球，看看過去營隊家長怎麼說';s.parentNode.insertBefore(p,s);
+})();
+</script>
+<script>
+(function(){var v=document.getElementById('pvv'),b=document.getElementById('pvs');if(!v||!('IntersectionObserver' in window))return;
+new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>=.5){var r=v.play();if(r&&r.catch)r.catch(function(){})}else{v.pause()}})},{threshold:[0,.5]}).observe(v);
+b.addEventListener('click',function(){v.muted=false;v.currentTime=0;v.play();b.hidden=true});
+v.addEventListener('volumechange',function(){if(!v.muted)b.hidden=true});
 })();
 </script>
 </body>
