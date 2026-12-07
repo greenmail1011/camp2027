@@ -22,6 +22,7 @@
 .cd-grid b{display:block;font-family:var(--f-num);font-variant-numeric:tabular-nums;font-size:clamp(30px,10vw,46px);line-height:1.05;color:#FFE27A;font-weight:700}
 .cd-grid small{font-size:13px;font-weight:700;opacity:.92}
 .cd .btn{min-width:220px}
+.pv{max-width:340px;margin:0 auto;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25);background:#0a1740}.pv video{display:block;width:100%;height:auto}
 </style>
 <title>2027 新竹寒假營隊｜AI創客無人機冬令營（國小 3 年級以上）1/25–1/29</title>
 <meta name="description" content="2027 新竹寒假營隊：AI創客無人機冬令營，1/25–1/29 在新竹陽明交大光復校區，國小 3 年級以上、無經驗可。親手組裝遙控無人機、透過 AI 輔助生成程式，讓無人機自動飛行，最後兩天國際規格無人機足球競技場實戰；前 30 位報名繳費贈千元 STEAM 飛行套件。">
@@ -558,6 +559,15 @@ footer{color:var(--muted);font-size:14px;text-align:center;border-top:1px solid 
     <a class="next-tab" href="#recap" data-goto="recap">下一頁：營隊回顧 <span aria-hidden="true">→</span></a>
   </div>
   <div class="tabpanel" id="panel-recap" role="tabpanel" aria-labelledby="tab-recap">
+    <section aria-labelledby="h-parents">
+      <div class="sec-head">
+        <h2 id="h-parents">家長怎麼說</h2>
+        <p>同學一起玩無人機，笑聲不斷。這是過去營隊家長在 LINE 群組裡的原話節錄。</p>
+      </div>
+      <div class="pv"><video controls playsinline preload="none" poster="img/parents-chat-poster.jpg" aria-label="過去營隊家長回饋動畫"><source src="img/parents-chat.mp4" type="video/mp4"></video></div>
+      <p class="privacy">家長原話節錄自過去營隊 LINE 群組，孩子姓名已簡化。</p>
+    </section>
+
     <section aria-labelledby="h-recap">
       <div class="sec-head">
         <h2 id="h-recap">精彩營隊回顧</h2>
@@ -789,7 +799,7 @@ fetch('https://docs.google.com/forms/d/e/1FAIpQLSeCaUVEcCAjdi96-oPV4QfH2BUyNmSRB
 </div>
 <script>
 /* 家長回饋：經家長同意、逐字摘錄的真實內容才可加入。q=原文、who=署名（如「國小三年級家長」）、camp=營隊 */
-var REVIEWS=[{"q": "有好玩的遙控無人機+全都熟悉的同學，小孩很開心", "who": "小杰家長", "camp": ""}, {"q": "他們一回來就問能不能用家裡電腦灌模擬器", "who": "小庭家長", "camp": ""}, {"q": "開開心心的五天營隊就要結束了，有歡樂、更有學習，謝謝老師們的用心", "who": "小恩家長", "camp": ""}, {"q": "謝謝老師們盡心盡力設計如此精彩的課程，孩子收穫許多", "who": "小宸家長", "camp": ""}, {"q": "孩子說這個營隊他好喜歡 非常好玩！而且老師助教人很好，重點是回家後都很早睡", "who": "小睿家長", "camp": ""}, {"q": "他這一年成長許多！更主動追求知識！深感欣慰！", "who": "小宸家長", "camp": ""}];
+var REVIEWS=[{"q": "孩子說這個營隊他好喜歡 非常好玩！", "who": "小睿家長", "camp": ""}, {"q": "而且老師助教人很好，重點是回家後都很早睡", "who": "小睿家長", "camp": ""}, {"q": "他們一回來就問能不能用家裡電腦灌模擬器", "who": "小庭家長", "camp": ""}, {"q": "開開心心的五天營隊就要結束了，有歡樂、更有學習，謝謝老師們的用心", "who": "小恩家長", "camp": ""}, {"q": "謝謝老師們盡心盡力設計如此精彩的課程，孩子收穫許多", "who": "小宸家長", "camp": ""}, {"q": "更主動追求知識！深感欣慰！", "who": "小宸家長", "camp": ""}];
 (function(){
   var orns=document.querySelectorAll('.xmas .orn'),i=0,m=document.getElementById('rvMask');
   if(!REVIEWS.length||!m)return;
