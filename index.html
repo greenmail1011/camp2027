@@ -346,6 +346,15 @@ footer{color:var(--muted);font-size:14px;text-align:center;border-top:1px solid 
 @keyframes glow{0%,100%{box-shadow:0 0 0 3px rgba(255,201,40,.30),0 0 14px 3px rgba(255,201,40,.45),0 0 32px 8px rgba(10,122,154,.18)}
   50%{box-shadow:0 0 0 4px rgba(255,201,40,.55),0 0 26px 8px rgba(255,201,40,.80),0 0 56px 16px rgba(10,122,154,.32)}}
 @media (prefers-reduced-motion:reduce){.cert{animation:none}}
+
+/* 首屏：海報＋閃亮結業證書並排 */
+.topvis{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:center;margin-top:18px}
+.topvis-poster{margin:0;flex:0 1 290px;min-width:240px}
+.topvis-poster img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 6px 24px rgba(16,35,59,.18)}
+.topvis-cert{flex:1 1 380px;max-width:420px;margin:0}
+.topvis-cert img{display:block;width:100%;height:auto;border-radius:9px}
+.topvis-cta{flex:0 0 100%;max-width:320px;text-align:center}
+@media (max-width:760px){.topvis{gap:18px}.topvis-poster,.topvis-cert{flex-basis:100%;max-width:420px}}
 </style>
 </head>
 <body>
@@ -359,10 +368,16 @@ footer{color:var(--muted);font-size:14px;text-align:center;border-top:1px solid 
 </header>
 
 <main class="wrap">
-  <figure style="margin:0;display:flex;flex-direction:column;align-items:center;gap:12px">
-    <a href="img/poster-1200.jpg" target="_blank" rel="noopener" style="display:block;width:100%;max-width:560px"><picture><source type="image/webp" srcset="img/poster-1200.webp"><img src="img/poster-1200.jpg" width="1200" height="1698" alt="2027 AI創客無人機冬令營｜無人機足球，1/25～1/29 陽明交大光復校區工程三館，國小 3 年級以上" fetchpriority="high" style="display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 6px 24px rgba(16,35,59,.18)"></picture></a>
-    <a href="register.html" style="font-weight:700">立即報名 →</a>
-  </figure>
+  <div class="topvis">
+    <figure class="topvis-poster">
+      <a href="img/poster-1200.jpg" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="img/poster-800.webp 800w, img/poster-1200.webp 1200w" sizes="(min-width: 760px) 290px, 92vw"><img src="img/poster-800.jpg" srcset="img/poster-800.jpg 800w, img/poster-1200.jpg 1200w" sizes="(min-width: 760px) 290px, 92vw" width="1200" height="1698" alt="2027 AI創客無人機冬令營｜無人機足球，1/25～1/29 陽明交大光復校區工程三館，國小 3 年級以上" fetchpriority="high"></picture></a>
+    </figure>
+    <figure class="cert topvis-cert">
+      <a href="img/cert-1400.jpg" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="img/cert-800.webp 800w, img/cert-1400.webp 1400w" sizes="(min-width: 760px) 400px, 92vw"><img src="img/cert-800.jpg" srcset="img/cert-800.jpg 800w, img/cert-1400.jpg 1400w" sizes="(min-width: 760px) 400px, 92vw" width="800" height="564" alt="結業證書示意：國立陽明交通大學人工智慧專責辦公室與新竹市無人機創新科技協會聯合頒發" fetchpriority="high"></picture></a>
+      <figcaption>🏅 完成營隊，獲頒聯合結業證書<small>陽明交大人工智慧專責辦公室 × 新竹市無人機創新科技協會（圖為證書示意）</small></figcaption>
+    </figure>
+    <a class="btn btn-primary topvis-cta" href="register.html">立即報名</a>
+  </div>
   <section class="cd" id="cd" hidden aria-label="優惠倒數">
     <div class="cd-t"><span id="cd-name">超早鳥</span>優惠倒數｜<span id="cd-date">11/30</span> 截止・每位 <b id="cd-price">$8,800</b></div>
     <div class="cd-grid"><div><b id="cd-d">00</b><small>天</small></div><div><b id="cd-h">00</b><small>時</small></div><div><b id="cd-m">00</b><small>分</small></div><div><b id="cd-s">00</b><small>秒</small></div></div>
@@ -538,10 +553,6 @@ footer{color:var(--muted);font-size:14px;text-align:center;border-top:1px solid 
 
     <section aria-labelledby="h-perk">
       <div class="sec-head"><h2 id="h-perk">營隊加值</h2><p>證書・檢定・參賽，累積學習歷程亮點。</p></div>
-      <figure class="cert">
-        <picture><source type="image/webp" srcset="img/cert-800.webp 800w, img/cert-1400.webp 1400w" sizes="(min-width: 760px) 700px, 90vw"><img src="img/cert-800.jpg" srcset="img/cert-800.jpg 800w, img/cert-1400.jpg 1400w" sizes="(min-width: 760px) 700px, 90vw" alt="結業證書示意：國立陽明交通大學人工智慧專責辦公室與新竹市無人機創新科技協會聯合頒發" width="800" height="564" loading="lazy" decoding="async"></picture>
-        <figcaption>🏅 結業證書（圖為證書示意）<small>國立陽明交通大學人工智慧專責辦公室 × 新竹市無人機創新科技協會 聯合頒發</small></figcaption>
-      </figure>
       <div class="panel">
         <ul class="perks">
           <li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0A7A9A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>完成營隊，獲頒「國立陽明交通大學人工智慧專責辦公室 × 新竹市無人機創新科技協會」聯合結業證書</span></li>
