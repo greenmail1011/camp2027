@@ -370,10 +370,10 @@ footer{color:var(--muted);font-size:14px;text-align:center;border-top:1px solid 
     <h2>報名完成！</h2>
     <div class="line-now">
       <h3>最後一步：請立即加入 LINE 群組</h3>
-      <p class="hint">營隊通知與行前說明都會在群組公告。手機請直接點按鈕；用電腦請以手機掃描 QR code。</p>
+      <p class="hint">營隊通知與行前說明都會在群組公告。手機請直接點按鈕；用電腦請以手機掃描 QR code。<b>請先加入，或截圖、收藏本頁</b>，關掉頁面後這裡的邀請就不會再出現。</p>
       <div class="line-box" style="justify-content:center">
         <div class="qr" id="qr" aria-label="LINE 群組 QR code" role="img" hidden></div>
-        <div class="line-txt"><a class="btn btn-line" id="line-btn" href="https://line.me/ti/g/mHkhwADwhv" target="_blank" rel="noopener">開啟 LINE 加入群組</a></div>
+        <div class="line-txt"><a class="btn btn-line" id="line-btn" href="https://line.me/ti/g/mHkhwADwhv" target="_blank" rel="noopener">開啟 LINE 加入群組</a><button type="button" class="btn btn-ghost" id="line-copy" style="margin-top:8px">複製群組連結</button></div>
       </div>
     </div>
     <p class="hint">我們會依匯款帳號後 5 碼核對入帳。</p>
@@ -584,6 +584,11 @@ footer{color:var(--muted);font-size:14px;text-align:center;border-top:1px solid 
 
   // ---- LINE QR ----
   try { if (window.qrcode) { const qr = qrcode(0,"M"); qr.addData($("#line-btn").href); qr.make(); const q = $("#qr"); q.innerHTML = qr.createSvgTag({cellSize:4, margin:0, scalable:true}); q.hidden = false; } } catch(e) {}
+
+  // ---- copy LINE link ----
+  (function(){ const c = $("#line-copy"); if (!c) return;
+    c.addEventListener("click", async ()=>{ const u = $("#line-btn").href; try { await navigator.clipboard.writeText(u); c.textContent = "已複製"; } catch(e) { const t = document.createElement("textarea"); t.value = u; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); c.textContent = "已複製"; } catch(_) { c.textContent = u; } t.remove(); } setTimeout(()=>{ c.textContent = "複製群組連結"; }, 2000); });
+  })();
 
   // ---- draft (this browser only; no ID number or file) ----
   const DRAFT_FIELDS = ["name","birth","gender","school","grade","gradeOther","parent","phone","ident","group","lunch","last5"];
