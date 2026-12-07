@@ -6,7 +6,7 @@
 <title>線上報名｜2027 AI創客無人機冬令營</title>
 <meta name="description" content="一頁完成報名：填寫學員與家長資料、選擇報名身份與午餐，自動計算費用，匯款並加入 LINE 群組後送出。">
 <meta property="og:title" content="線上報名｜2027 AI創客無人機冬令營">
-<meta property="og:image" content="https://greenmail1011.github.io/camp2027/dm.jpg">
+<meta property="og:image" content="https://greenmail1011.github.io/camp2027/img/poster-1200.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Chakra+Petch:wght@600;700&display=swap">
@@ -189,6 +189,27 @@ footer{color:var(--muted);font-size:14px;text-align:center;border-top:1px solid 
 .cd-grid>div{flex:1 1 0;max-width:92px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:8px 2px 6px}
 .cd-grid b{display:block;font-family:var(--f-num);font-variant-numeric:tabular-nums;font-size:clamp(30px,10vw,46px);line-height:1.05;color:#FFE27A;font-weight:700}
 .cd-grid small{font-size:13px;font-weight:700;opacity:.92}
+
+/* 營隊特色亮點 */
+.hl4{display:flex;flex-direction:column;gap:14px}
+.hl4>h2{font-size:22px;font-weight:900;letter-spacing:.06em;display:flex;align-items:center;gap:10px}
+.hl4>h2::before{content:"";width:6px;height:24px;border-radius:3px;background:linear-gradient(180deg,var(--cta),var(--line))}
+.cert{margin:0;border-radius:14px;padding:6px;background:#fff;border:2px solid #E5B93A;
+  box-shadow:0 0 0 3px rgba(255,201,40,.35),0 0 18px 4px rgba(255,201,40,.55),0 0 42px 10px rgba(10,122,154,.22);animation:glow 2.8s ease-in-out infinite}
+.cert img{display:block;width:100%;height:auto;border-radius:9px}
+.cert figcaption{padding:10px 8px 6px;text-align:center;font-weight:700;font-size:15px;line-height:1.6}
+.cert figcaption small{display:block;color:var(--muted);font-weight:500;font-size:13px;margin-top:2px}
+@keyframes glow{0%,100%{box-shadow:0 0 0 3px rgba(255,201,40,.30),0 0 14px 3px rgba(255,201,40,.45),0 0 32px 8px rgba(10,122,154,.18)}
+  50%{box-shadow:0 0 0 4px rgba(255,201,40,.55),0 0 26px 8px rgba(255,201,40,.80),0 0 56px 16px rgba(10,122,154,.32)}}
+@media (prefers-reduced-motion:reduce){.cert{animation:none}}
+.hl4-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.hl4-list li{background:var(--panel);border:1px solid var(--border);border-top:4px solid var(--line);border-radius:14px;padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px}
+.hl4-list li.y{border-top-color:var(--cta)}
+.hl4-list li.h{border-top-color:var(--hot)}
+.hl4-list .k{font-family:var(--f-num);font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--muted)}
+.hl4-list h3{font-size:19px;font-weight:900;line-height:1.4}
+.hl4-list p{color:var(--muted);font-size:15px}
+.hl4-list .price{color:var(--hot);font-weight:900;font-size:17px}
 </style>
 </head>
 <body>
@@ -202,7 +223,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;border-top:1px solid 
 
 <main class="wrap" id="main">
   <figure style="margin:0;display:flex;flex-direction:column;align-items:center;gap:12px">
-    <a href="img/dm-cool.jpg" target="_blank" rel="noopener" style="display:block;width:100%;max-width:560px"><picture><source type="image/webp" srcset="img/dm-cool.webp"><img src="img/dm-cool.jpg" width="1200" height="1698" alt="2027 AI創客無人機冬令營｜無人機足球，1/25～1/29 陽明交大光復校區工程三館，國小 3 年級以上" style="display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 6px 24px rgba(16,35,59,.18)"></picture></a>
+    <a href="img/poster-1200.jpg" target="_blank" rel="noopener" style="display:block;width:100%;max-width:560px"><picture><source type="image/webp" srcset="img/poster-1200.webp"><img src="img/poster-1200.jpg" width="1200" height="1698" alt="2027 AI創客無人機冬令營｜無人機足球，1/25～1/29 陽明交大光復校區工程三館，國小 3 年級以上" style="display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 6px 24px rgba(16,35,59,.18)"></picture></a>
     <a href="#t" style="font-weight:700">往下填寫報名表 ↓</a>
   </figure>
   <section class="cd" id="cd" hidden aria-label="優惠倒數">
@@ -221,6 +242,19 @@ footer{color:var(--muted);font-size:14px;text-align:center;border-top:1px solid 
       <li><span class="num">6</span>LINE</li>
       <li><span class="num">7</span>送出</li>
     </ol>
+  </section>
+
+  <section class="hl4" aria-labelledby="h-hl4">
+    <h2 id="h-hl4">營隊特色</h2>
+    <figure class="cert">
+      <picture><source type="image/webp" srcset="img/cert-800.webp 800w, img/cert-1400.webp 1400w" sizes="(min-width: 760px) 740px, 92vw"><img src="img/cert-800.jpg" srcset="img/cert-800.jpg 800w, img/cert-1400.jpg 1400w" sizes="(min-width: 760px) 740px, 92vw" alt="結業證書示意：國立陽明交通大學人工智慧專責辦公室與新竹市無人機創新科技協會聯合頒發" width="800" height="564" loading="lazy" decoding="async"></picture>
+      <figcaption>🏅 完成營隊，獲頒結業證書<small>由國立陽明交通大學人工智慧專責辦公室 × 新竹市無人機創新科技協會聯合頒發（圖為證書示意）</small></figcaption>
+    </figure>
+    <ul class="hl4-list">
+      <li><span class="k">AI × PYTHON</span><h3>AI 輔助產生 Python 控制程式技巧</h3><p>學會請 AI 幫忙產生、讀懂並修改 Python 程式，零基礎也能上手。</p></li>
+      <li class="y"><span class="k">MISSION</span><h3>用程式控制無人機，完成任務</h3><p>親手寫出程式，讓無人機自己依指令完成飛行任務。</p></li>
+      <li class="h"><span class="k">EARLY BIRD</span><h3>前 30 位報名繳費，贈價值千元飛行套件</h3><p class="price" id="hl4-price">優惠價以頁首倒數為準</p></li>
+    </ul>
   </section>
 
   <form id="reg" novalidate>
@@ -700,6 +734,15 @@ footer{color:var(--muted);font-size:14px;text-align:center;border-top:1px solid 
     document.getElementById("cd-s").textContent=pad(t%60);
   }
   tick(); setInterval(tick,1000);
+})();
+</script>
+<script>
+(function(){
+  var el=document.getElementById("hl4-price"); if(!el) return;
+  var d=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Taipei",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  if(d<="2026-11-30") el.textContent="超早鳥 $8,800（11/30 止）";
+  else if(d<="2026-12-31") el.textContent="12 月早鳥 $9,300（12/31 止）・1/1 起原價 $9,800";
+  else el.textContent="原價 $9,800";
 })();
 </script>
 </body>
