@@ -406,6 +406,16 @@ footer{color:var(--muted);font-size:14px;text-align:center;border-top:1px solid 
 @media (max-width:760px){.xmas{border-radius:18px;padding:20px 12px 18px}.xmas .gifts{gap:6px}.xmas .gifts div{padding:10px 4px}}
 .tnode .ico svg{width:46px;height:46px;display:inline-block}.xmas .gifts svg.gi{display:block;width:30px;height:30px;max-width:none;margin:0 auto 6px}
 @media (max-width:760px){.tnode .ico svg{width:34px;height:34px}.xmas .gifts svg.gi{width:26px;height:26px;margin:0 auto 4px}}
+.xmas .orn.has{cursor:pointer;outline:none}.xmas .orn.has:hover circle:first-of-type,.xmas .orn.has:focus-visible circle:first-of-type{stroke:#FFE58A;stroke-width:3}
+.xmas .rv-hint{margin:8px 0 0;font-size:14px;color:#FFE58A;font-weight:700;letter-spacing:.06em}
+.rv-mask{position:fixed;inset:0;z-index:100;background:rgba(6,14,30,.72);display:none;align-items:center;justify-content:center;padding:18px}
+.rv-mask.on{display:flex}
+.rv-card{position:relative;max-width:440px;width:100%;background:#fff;color:#10233B;border-radius:18px;padding:26px 24px 20px;box-shadow:0 20px 60px rgba(0,0,0,.5);border-top:6px solid #FFC928}
+.rv-card q{display:block;quotes:"「" "」";font-size:18px;line-height:1.8;font-weight:600}
+.rv-card .who{margin-top:14px;font-size:14px;color:#5b6b83;font-weight:600}
+.rv-card .nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:13px;color:#5b6b83}
+.rv-card button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:6px 14px;background:#EEF3FA;color:#10233B;font-weight:700}
+.rv-card .x{position:absolute;top:8px;right:10px;width:34px;height:34px;padding:0;font-size:18px;line-height:34px}
 </style>
 </head>
 <body>
@@ -772,6 +782,28 @@ var k='clk_'+f;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')
 var d=new URLSearchParams();d.append('entry.248685805',f);d.append('entry.1755445244','home');
 fetch('https://docs.google.com/forms/d/e/1FAIpQLSeCaUVEcCAjdi96-oPV4QfH2BUyNmSRBcvWA2y3Kgb7nskVPA/formResponse',{method:'POST',mode:'no-cors',body:d});
 }catch(e){}})();
+</script>
+<div class="rv-mask" id="rvMask" role="dialog" aria-modal="true" aria-label="家長回饋">
+  <div class="rv-card"><button class="x" id="rvX" aria-label="關閉">✕</button><q id="rvQ"></q><div class="who" id="rvW"></div>
+  <div class="nav"><button id="rvP">上一則</button><span id="rvN"></span><button id="rvNx">下一則</button></div></div>
+</div>
+<script>
+/* 家長回饋：經家長同意、逐字摘錄的真實內容才可加入。q=原文、who=署名（如「國小三年級家長」）、camp=營隊 */
+var REVIEWS=[{"q": "有好玩的遙控無人機+全都熟悉的同學，小孩很開心", "who": "小杰家長", "camp": ""}, {"q": "他們一回來就問能不能用家裡電腦灌模擬器", "who": "小庭家長", "camp": ""}, {"q": "開開心心的五天營隊就要結束了，有歡樂、更有學習，謝謝老師們的用心", "who": "小恩家長", "camp": ""}, {"q": "謝謝老師們盡心盡力設計如此精彩的課程，孩子收穫許多", "who": "小宸家長", "camp": ""}, {"q": "孩子說這個營隊他好喜歡 非常好玩！而且老師助教人很好，重點是回家後都很早睡", "who": "小睿家長", "camp": ""}, {"q": "他這一年成長許多！更主動追求知識！深感欣慰！", "who": "小宸家長", "camp": ""}];
+(function(){
+  var orns=document.querySelectorAll('.xmas .orn'),i=0,m=document.getElementById('rvMask');
+  if(!REVIEWS.length||!m)return;
+  function show(k){i=(k+REVIEWS.length)%REVIEWS.length;var r=REVIEWS[i];
+    document.getElementById('rvQ').textContent=r.q;document.getElementById('rvW').textContent='— '+r.who+(r.camp?'｜'+r.camp:'');
+    document.getElementById('rvN').textContent=(i+1)+' / '+REVIEWS.length;m.classList.add('on');}
+  orns.forEach(function(o,k){if(k>=REVIEWS.length)return;o.classList.add('has');o.setAttribute('tabindex','0');o.setAttribute('role','button');o.setAttribute('aria-label','看家長回饋 '+(k+1));
+    o.addEventListener('click',function(){show(k)});o.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(k)}});});
+  document.getElementById('rvX').onclick=function(){m.classList.remove('on')};
+  m.addEventListener('click',function(e){if(e.target===m)m.classList.remove('on')});
+  document.getElementById('rvP').onclick=function(){show(i-1)};document.getElementById('rvNx').onclick=function(){show(i+1)};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')m.classList.remove('on')});
+  var s=document.querySelector('.xmas .gifts'),p=document.createElement('p');p.className='rv-hint';p.textContent='點一點樹上的小圓球，看看過去營隊家長怎麼說';s.parentNode.insertBefore(p,s);
+})();
 </script>
 </body>
 </html>
