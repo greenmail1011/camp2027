@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>線上報名｜2027 AI創客無人機冬令營</title>
-<meta name="description" content="一頁完成報名：填寫學員與家長資料、選擇報名身份與午餐，自動計算費用，匯款並加入 LINE 群組後送出。">
+<meta name="description" content="一頁完成報名：填寫學員與家長資料、選擇報名身份與午餐，自動計算費用，匯款後送出，送出後立即加入 LINE 群組。">
 <meta property="og:title" content="線上報名｜2027 AI創客無人機冬令營">
 <meta property="og:image" content="https://greenmail1011.github.io/camp2027/img/poster-1200.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -167,6 +167,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--line)}
 .done-card{margin-top:20px;text-align:center;align-items:center;border:2px solid var(--ok);background:#F0FAF3}
 .done-card .big{width:64px;height:64px;border-radius:50%;background:var(--ok);color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900}
 .done-card h2{font-size:26px;font-weight:900}
+.line-now{width:100%;background:#fff;border:2px solid #06C755;border-radius:14px;padding:16px 14px}.line-now h3{font-size:19px;font-weight:900;margin-bottom:6px}.line-now .hint{margin-bottom:12px}
 .done-card .summary{text-align:left;background:#FFFFFF;border:1px solid var(--border);border-radius:10px;padding:14px;width:100%}
 
 footer{color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--border);padding-top:20px}
@@ -208,15 +209,14 @@ footer{color:var(--muted);font-size:14px;text-align:center;border-top:1px solid 
   </section>
   <section class="intro" aria-labelledby="t">
     <h1 id="t">線上報名</h1>
-    <p>這一頁就能完成報名：填寫資料、選擇身份與午餐後，費用會自動計算；完成匯款並加入 LINE 群組後送出即完成。</p>
+    <p>這一頁就能完成報名：填寫資料、選擇身份與午餐後，費用會自動計算；完成匯款後送出報名，送出後會立即邀請你加入 LINE 群組。</p>
     <ol class="flow">
       <li><span class="num">1</span>學員</li>
       <li><span class="num">2</span>家長</li>
       <li><span class="num">3</span>身份</li>
       <li><span class="num">4</span>午餐</li>
       <li><span class="num">5</span>匯款</li>
-      <li><span class="num">6</span>LINE</li>
-      <li><span class="num">7</span>送出</li>
+      <li><span class="num">6</span>送出</li>
     </ol>
   </section>
 
@@ -338,28 +338,9 @@ footer{color:var(--muted);font-size:14px;text-align:center;border-top:1px solid 
       </div>
     </section>
 
-    <!-- 6 LINE -->
-    <section class="step" id="s6" aria-labelledby="h6">
-      <div class="step-h"><span class="n">6</span><h2 id="h6">加入 LINE 群組</h2><span class="req" data-req>必做</span></div>
-      <div class="locked" id="line-locked">完成匯款並填寫帳號後 5 碼後，這裡會出現群組連結。</div>
-      <div id="line-open" hidden>
-        <div class="line-box">
-          <div class="qr" id="qr" aria-label="LINE 群組 QR code" role="img" hidden></div>
-          <div class="line-txt">
-            <p class="hint">營隊通知與行前說明都會在群組公告。手機請直接點按鈕；用電腦請以手機掃描 QR code。</p>
-            <a class="btn btn-line" id="line-btn" href="https://line.me/ti/g/mHkhwADwhv" target="_blank" rel="noopener">開啟 LINE 加入群組</a>
-          </div>
-        </div>
-        <div class="field" style="margin-top:14px">
-          <label class="check"><input type="checkbox" id="joined" name="joined"><span>我已加入 LINE 群組</span></label>
-          <span class="err">請加入 LINE 群組後勾選</span>
-        </div>
-      </div>
-    </section>
-
     <!-- 7 送出 -->
     <section class="step finish" id="s7" aria-labelledby="h7">
-      <div class="step-h"><span class="n">7</span><h2 id="h7">確認並送出</h2></div>
+      <div class="step-h"><span class="n">6</span><h2 id="h7">確認並送出</h2></div>
       <dl class="summary" id="summary"></dl>
       <details class="refund"><summary>退費辦法</summary>
         <ul>
@@ -372,7 +353,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;border-top:1px solid 
       </details>
       <div class="alert bad" id="alert" role="alert" hidden></div>
       <button type="submit" class="btn btn-primary btn-block" id="submit">送出報名</button>
-      <p class="hint">送出後即完成報名，我們會依匯款帳號後 5 碼核對入帳。</p>
+      <p class="hint">送出後即完成報名，並會立即出現 LINE 群組邀請，請務必加入；營隊通知與行前說明都在群組公告。我們會依匯款帳號後 5 碼核對入帳。</p>
     </section>
     </div>
   </form>
@@ -387,7 +368,15 @@ footer{color:var(--muted);font-size:14px;text-align:center;border-top:1px solid 
   <div class="step done-card" tabindex="-1" id="done-card">
     <div class="big" aria-hidden="true">✓</div>
     <h2>報名完成！</h2>
-    <p class="hint">我們會依匯款帳號後 5 碼核對入帳，營隊通知與行前說明請留意 LINE 群組。</p>
+    <div class="line-now">
+      <h3>最後一步：請立即加入 LINE 群組</h3>
+      <p class="hint">營隊通知與行前說明都會在群組公告。手機請直接點按鈕；用電腦請以手機掃描 QR code。</p>
+      <div class="line-box" style="justify-content:center">
+        <div class="qr" id="qr" aria-label="LINE 群組 QR code" role="img" hidden></div>
+        <div class="line-txt"><a class="btn btn-line" id="line-btn" href="https://line.me/ti/g/mHkhwADwhv" target="_blank" rel="noopener">開啟 LINE 加入群組</a></div>
+      </div>
+    </div>
+    <p class="hint">我們會依匯款帳號後 5 碼核對入帳。</p>
     <dl class="summary" id="done-summary"></dl>
     <a class="btn btn-ghost" href="index.html">回營隊介紹</a>
   </div>
@@ -477,13 +466,12 @@ footer{color:var(--muted);font-size:14px;text-align:center;border-top:1px solid 
     group:  () => val("ident") !== "group" || !!val("group"),
     file:   () => val("ident") !== "nycu" || !!fileData,
     lunch:  () => !!val("lunch"),
-    last5:  () => /^\d{5}$/.test(val("last5")),
-    joined: () => val("joined") === true
+    last5:  () => /^\d{5}$/.test(val("last5"))
   };
   const fieldOf = {
     name:"#name", birth:"#birth", gender:'[name=gender]', school:"#school", grade:"#grade",
     parent:"#parent", phone:"#phone", ident:"#f-ident", group:"#f-group", file:"#f-file", lunch:"#f-lunch",
-    last5:"#last5", joined:"#joined"
+    last5:"#last5"
   };
   const fieldBox = k => { const el = $(fieldOf[k]); return el && (el.classList.contains("field") ? el : el.closest(".field")); };
   const touched = new Set();
@@ -491,7 +479,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;border-top:1px solid 
     if (!force && !touched.has(k)) return;
     const box = fieldBox(k); if (box) box.classList.toggle("bad", !rules[k]());
   }
-  const stepKeys = { s1:["name","birth","gender","school","grade"], s2:["parent","phone"], s3:["ident","group","file"], s4:["lunch"], s5:["last5"], s6:["joined"] };
+  const stepKeys = { s1:["name","birth","gender","school","grade"], s2:["parent","phone"], s3:["ident","group","file"], s4:["lunch"], s5:["last5"] };
 
   function update(){
     const o = IDS.find(x=>x.k===val("ident"));
@@ -509,10 +497,6 @@ footer{color:var(--muted);font-size:14px;text-align:center;border-top:1px solid 
     $("#f-group").hidden = val("ident") !== "group";
     $("#f-file").hidden = val("ident") !== "nycu";
     $("#gradeOther").hidden = val("grade") !== "__other";
-
-    const paidOk = rules.last5();
-    $("#line-locked").hidden = paidOk;
-    $("#line-open").hidden = !paidOk;
 
     Object.entries(stepKeys).forEach(([s,keys])=>{
       const ok = keys.every(k=>rules[k]());
@@ -536,7 +520,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;border-top:1px solid 
 
     // dock
     const next = Object.entries(stepKeys).find(([s,keys])=>!keys.every(k=>rules[k]()));
-    const labels = {s1:"填學員資料", s2:"填家長資料", s3:"選報名身份", s4:"選午餐", s5:"匯款", s6:"加入 LINE"};
+    const labels = {s1:"填學員資料", s2:"填家長資料", s3:"選報名身份", s4:"選午餐", s5:"匯款"};
     const db = $("#dock-btn");
     if (next){ db.href = "#" + next[0]; db.textContent = labels[next[0]]; }
     else { db.href = "#s7"; db.textContent = "確認送出"; }
@@ -639,7 +623,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;border-top:1px solid 
       school: val("school"), grade: val("grade") === "__other" ? val("gradeOther") : val("grade"),
       parent: val("parent"), phone: val("phone"),
       ident: val("ident"), group: val("ident") === "group" ? val("group") : "",
-      lunch: val("lunch"), last5: val("last5"), lineJoined: true,
+      lunch: val("lunch"), last5: val("last5"), lineJoined: true /* 後端目前仍要求此欄為 true（舊版為勾選「已加入」）；現在改為送出後才邀請加入 */,
       file: val("ident") === "nycu" ? fileData : null
     };
     if (new URLSearchParams(location.search).has("dryrun")) payload.dryRun = true; // 測試用：只檢查不寫入
