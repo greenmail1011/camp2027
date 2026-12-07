@@ -824,8 +824,10 @@ var REVIEWS=[{"q": "孩子說這個營隊他好喜歡 非常好玩！", "who": "
 <script>
 (function(){var v=document.getElementById('pvv'),b=document.getElementById('pvs');if(!v)return;
 if(window.matchMedia&&window.matchMedia('(min-width:700px)').matches){v.poster='img/parents-chat-45-poster.jpg';v.querySelector('source').src='img/parents-chat-45.mp4';v.parentNode.classList.add('pv45');v.load()}
+function go(){var ua=navigator.userActivation&&navigator.userActivation.hasBeenActive;v.muted=!ua;var r=v.play();if(r&&r.catch)r.catch(function(){v.muted=true;var r2=v.play();if(r2&&r2.catch)r2.catch(function(){})})}
+['pointerdown','keydown','touchend'].forEach(function(t){document.addEventListener(t,function(){if(v.muted&&!v.paused){v.muted=false;var r=v.play();if(r&&r.catch)r.catch(function(){v.muted=true})}},{once:true,passive:true})});
 if(!('IntersectionObserver' in window))return;
-new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>=.5){var r=v.play();if(r&&r.catch)r.catch(function(){})}else{v.pause()}})},{threshold:[0,.5]}).observe(v);
+new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>=.5){go()}else{v.pause()}})},{threshold:[0,.5]}).observe(v);
 b.addEventListener('click',function(){v.muted=false;v.currentTime=0;v.play();b.hidden=true});
 v.addEventListener('volumechange',function(){if(!v.muted)b.hidden=true});
 })();
