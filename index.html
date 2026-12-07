@@ -349,12 +349,12 @@ footer{color:var(--muted);font-size:14px;text-align:center;border-top:1px solid 
 
 /* 首屏：海報＋閃亮結業證書並排 */
 .topvis{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:center;margin-top:18px}
-.topvis-poster{margin:0;flex:0 1 290px;min-width:240px}
+.topvis-poster{margin:0;flex:0 1 300px;min-width:240px}
 .topvis-poster img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 6px 24px rgba(16,35,59,.18)}
-.topvis-cert{flex:1 1 380px;max-width:420px;margin:0}
+.topvis-cert{flex:0 1 300px;min-width:240px;margin:0}
 .topvis-cert img{display:block;width:100%;height:auto;border-radius:9px}
 .topvis-cta{flex:0 0 100%;max-width:320px;text-align:center}
-@media (max-width:760px){.topvis{gap:18px}.topvis-poster,.topvis-cert{flex-basis:100%;max-width:420px}}
+@media (max-width:760px){.topvis{gap:18px}.topvis-poster,.topvis-cert{flex-basis:100%;max-width:420px}.topvis-cert{order:-1}}
 </style>
 </head>
 <body>
@@ -373,8 +373,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;border-top:1px solid 
       <a href="img/poster-1200.jpg" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="img/poster-800.webp 800w, img/poster-1200.webp 1200w" sizes="(min-width: 760px) 290px, 92vw"><img src="img/poster-800.jpg" srcset="img/poster-800.jpg 800w, img/poster-1200.jpg 1200w" sizes="(min-width: 760px) 290px, 92vw" width="1200" height="1698" alt="2027 AI創客無人機冬令營｜無人機足球，1/25～1/29 陽明交大光復校區工程三館，國小 3 年級以上" fetchpriority="high"></picture></a>
     </figure>
     <figure class="cert topvis-cert">
-      <a href="img/cert-1400.jpg" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="img/cert-800.webp 800w, img/cert-1400.webp 1400w" sizes="(min-width: 760px) 400px, 92vw"><img src="img/cert-800.jpg" srcset="img/cert-800.jpg 800w, img/cert-1400.jpg 1400w" sizes="(min-width: 760px) 400px, 92vw" width="800" height="564" alt="結業證書示意：國立陽明交通大學人工智慧專責辦公室與新竹市無人機創新科技協會聯合頒發" fetchpriority="high"></picture></a>
-      <figcaption>🏅 完成營隊，獲頒聯合結業證書<small>陽明交大人工智慧專責辦公室 × 新竹市無人機創新科技協會（圖為證書示意）</small></figcaption>
+      <a href="img/feature-1080.jpg" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="img/feature-640.webp 640w, img/feature-1080.webp 1080w" sizes="(min-width: 760px) 300px, 92vw"><img src="img/feature-640.jpg" srcset="img/feature-640.jpg 640w, img/feature-1080.jpg 1080w" sizes="(min-width: 760px) 300px, 92vw" width="1080" height="1920" alt="打造獨一無二的自主學習歷程：完成營隊，獲頒國立陽明交通大學人工智慧專責辦公室 × 新竹市無人機創新科技協會聯合結業證書（證書為示意）" fetchpriority="high"></picture></a>
     </figure>
     <a class="btn btn-primary topvis-cta" href="register.html">立即報名</a>
   </div>
